@@ -1,0 +1,4 @@
+NoMount kernel integration
+Upstream: https://github.com/maxsteeel/nomount
+Release: v2.3.1
+Kernel source license: GPL-2.0 (see LICENSE)
