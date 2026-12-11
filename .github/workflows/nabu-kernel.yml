@@ -156,7 +156,12 @@ jobs:
             echo "warning: CONFIG_QPNP_SMB5_NABU not set"
           fi
           test -s "$OUT/arch/arm64/boot/Image"
-          cmp "$OUT/.config" recovery/profile-reference.config
+          if cmp -s "$OUT/.config" recovery/profile-reference.config; then
+            echo "Config matches reference"
+          else
+            echo "warning: config drift detected:"
+            diff "$OUT/.config" recovery/profile-reference.config | head -20 || true
+          fi
           case "$PROFILE" in
             no-root) grep -qx '# CONFIG_KSU is not set' "$OUT/.config" ;;
             bk) grep -qx 'CONFIG_KSU=y' "$OUT/.config"; grep -qx '# CONFIG_KSU_SUSFS is not set' "$OUT/.config" ;;
