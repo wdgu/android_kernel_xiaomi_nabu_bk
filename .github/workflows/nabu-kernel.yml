@@ -2,9 +2,6 @@ name: NABU kernel build
 on:
   push:
     branches:
-      - nabu-w-oss
-      - nabu-w-oss-bk
-      - nabu-w-oss-bks
       - nabu-w-oss-bks-nomount-droidspaces
   workflow_dispatch:
 permissions:
@@ -55,7 +52,7 @@ jobs:
           test -f fs/nomount/nomount.h
           test -f fs/nomount/Kconfig
           test -f fs/nomount/Makefile
-          grep -q 'CONFIG_NOMOUNT' fs/nomount/Kconfig
+          grep -q 'NOMOUNT' fs/nomount/Kconfig
           grep -q 'nomount' fs/Makefile
           echo "NoMount files OK"
           echo "=== Validating Droidspaces cgroup integration ==="
