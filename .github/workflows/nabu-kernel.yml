@@ -146,6 +146,7 @@ jobs:
           set -euo pipefail
           export LLVM_BIN="$RUNNER_TEMP/llvm20/bin"
           export OUT="$RUNNER_TEMP/nabu-build-out"
+          export KCFLAGS="-Wno-unused-but-set-variable"
           mkdir -p "$OUT"
           bash recovery/scripts/build-recovery.sh 2>&1 | tee "$OUT/charge-limit-build.log"
           test -s "$OUT/arch/arm64/boot/Image.gz-dtb"
